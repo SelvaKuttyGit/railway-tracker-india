@@ -1,0 +1,47 @@
+{
+  "last_run": "2026-12-31T07:46:49+00:00",
+  "total_sources": 5,
+  "new_notifications": 0,
+  "sources": [
+    {
+      "name": "Railway Board - Official Website",
+      "url": "https://rb.indianrailways.gov.in/",
+      "checked_at": "2026-12-31T07:44:18+00:00",
+      "result": "Failed",
+      "new_pdfs": 0,
+      "message": "<urlopen error timed out>"
+    },
+    {
+      "name": "Railway Board - Gazette Notifications",
+      "url": "https://rb.indianrailways.gov.in/documents/gazettes-notifications",
+      "checked_at": "2026-12-31T07:44:48+00:00",
+      "result": "Failed",
+      "new_pdfs": 0,
+      "message": "<urlopen error timed out>"
+    },
+    {
+      "name": "Railway Board - Commercial Circulars",
+      "url": "https://rb.indianrailways.gov.in/show-directorate/preview/419",
+      "checked_at": "2026-12-31T07:45:18+00:00",
+      "result": "Failed",
+      "new_pdfs": 0,
+      "message": "<urlopen error timed out>"
+    },
+    {
+      "name": "Southern Railway - Press Releases",
+      "url": "https://sr.indianrailways.gov.in/documents/press-release",
+      "checked_at": "2026-12-31T07:45:48+00:00",
+      "result": "Failed",
+      "new_pdfs": 0,
+      "message": "<urlopen error timed out>"
+    },
+    {
+      "name": "Southern Railway - News and Announcements",
+      "url": "https://sr.indianrailways.gov.in/documents/custom/News%20%26%20Announcements",
+      "checked_at": "2026-12-31T07:46:19+00:00",
+      "result": "Failed",
+      "new_pdfs": 0,
+      "message": "<urlopen error timed out>"
+    }
+  ]
+}
