@@ -1,0 +1,35 @@
+
+{
+  "sources": [
+    {
+      "name": "Railway Board - Official Website",
+      "zone": "Railway Board",
+      "url": "https://rb.indianrailways.gov.in/",
+      "category": "General Announcements"
+    },
+    {
+      "name": "Railway Board - Gazette Notifications",
+      "zone": "Railway Board",
+      "url": "https://rb.indianrailways.gov.in/documents/gazettes-notifications",
+      "category": "Gazette Notifications"
+    },
+    {
+      "name": "Railway Board - Commercial Circulars",
+      "zone": "Railway Board",
+      "url": "https://rb.indianrailways.gov.in/show-directorate/preview/419",
+      "category": "Commercial Circulars"
+    },
+    {
+      "name": "Southern Railway - Press Releases",
+      "zone": "Southern Railway",
+      "url": "https://sr.indianrailways.gov.in/documents/press-release",
+      "category": "Press Releases"
+    },
+    {
+      "name": "Southern Railway - News and Announcements",
+      "zone": "Southern Railway",
+      "url": "https://sr.indianrailways.gov.in/documents/custom/News%20%26%20Announcements",
+      "category": "Announcements"
+    }
+  ]
+}
