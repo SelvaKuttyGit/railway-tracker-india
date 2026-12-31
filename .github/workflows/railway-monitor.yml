@@ -1,0 +1,35 @@
+
+name: Railway Notification Monitor
+
+on:
+  schedule:
+    - cron: "17 */6 * * *"
+
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  monitor:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Get repository files
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+
+      - name: Run railway notification collector
+        run: python monitor/collector.py
+
+      - name: Save notification database
+        run: |
+          git config user.name "Railway Tracker Bot"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add database/notifications.json monitor/source_status.json
+          git diff --cached --quiet || git commit -m "Update railway notifications"
+          git push
