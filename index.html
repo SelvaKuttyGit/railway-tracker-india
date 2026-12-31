@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
+    <meta name="description" content="Search and track railway notifications from across India.">
     <title>Railway Tracker India</title>
 
     <style>
@@ -20,7 +20,7 @@
         }
 
         header {
-            background: #ffffff;
+            background: white;
             padding: 20px;
             border-bottom: 1px solid #ddd;
         }
@@ -45,7 +45,7 @@
 
         nav {
             background: #17365d;
-            padding: 12px 20px;
+            padding: 13px 20px;
         }
 
         nav a {
@@ -55,33 +55,17 @@
             font-size: 14px;
         }
 
+        nav a:hover {
+            text-decoration: underline;
+        }
+
         main {
             max-width: 1100px;
             margin: 30px auto;
             padding: 0 20px;
         }
 
-        .welcome {
-            background: white;
-            padding: 25px;
-            border: 1px solid #e2e5e9;
-            border-radius: 6px;
-            margin-bottom: 25px;
-        }
-
-        .welcome h2 {
-            margin-top: 0;
-            color: #17365d;
-        }
-
-        .welcome p {
-            color: #555;
-            line-height: 1.6;
-        }
-
-        .search-section,
-        .notifications,
-        .sources {
+        .section {
             background: white;
             padding: 22px;
             border: 1px solid #e2e5e9;
@@ -89,22 +73,57 @@
             margin-bottom: 22px;
         }
 
+        h2 {
+            color: #17365d;
+            margin-top: 0;
+            font-size: 21px;
+        }
+
+        .welcome p {
+            color: #555;
+            line-height: 1.7;
+        }
+
+        label {
+            display: block;
+            margin-top: 12px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
         input, select {
             width: 100%;
             padding: 12px;
-            margin: 8px 0 14px;
+            margin-top: 7px;
             border: 1px solid #ccc;
             border-radius: 4px;
+            background: white;
             font-size: 14px;
+        }
+
+        input:focus, select:focus {
+            outline: 2px solid #8ba9ce;
+            border-color: #17365d;
         }
 
         button {
             background: #17365d;
             color: white;
             border: none;
-            padding: 11px 20px;
+            padding: 12px 22px;
             border-radius: 4px;
             cursor: pointer;
+            margin-top: 18px;
+            font-size: 14px;
+        }
+
+        button:hover {
+            background: #254d7d;
+        }
+
+        button:disabled {
+            background: #888;
+            cursor: not-allowed;
         }
 
         .empty {
@@ -113,6 +132,13 @@
             color: #777;
             border: 1px dashed #ccc;
             border-radius: 5px;
+            line-height: 1.7;
+        }
+
+        .source-list p {
+            padding: 10px 0;
+            margin: 0;
+            border-bottom: 1px solid #eee;
         }
 
         footer {
@@ -132,6 +158,10 @@
 
             header h1 {
                 font-size: 21px;
+            }
+
+            .section {
+                padding: 17px;
             }
         }
     </style>
@@ -157,7 +187,8 @@
 
 <main>
 
-    <section class="welcome" id="home">
+    <!-- HOME -->
+    <section class="section welcome" id="home">
         <h2>Welcome to Railway Tracker India</h2>
         <p>
             Find railway notifications, announcements,
@@ -166,47 +197,42 @@
         </p>
     </section>
 
-    <section class="search-section" id="search">
+    <!-- SEARCH -->
+    <section class="section" id="search">
         <h2>Search Notifications</h2>
 
+        <label for="keyword">Keyword</label>
         <input
             type="text"
             id="keyword"
-            placeholder="Search by keyword or notification title"
+            placeholder="Search notification title or keyword"
         >
 
         <label for="zone">Railway Zone</label>
         <select id="zone">
-    <option value="">All Railway Zones</option>
-    <option value="Central Railway">Central Railway</option>
-    <option value="Eastern Railway">Eastern Railway</option>
-    <option value="East Central Railway">East Central Railway</option>
-    <option value="East Coast Railway">East Coast Railway</option>
-    <option value="Northern Railway">Northern Railway</option>
-    <option value="North Central Railway">North Central Railway</option>
-    <option value="North Eastern Railway">North Eastern Railway</option>
-    <option value="Northeast Frontier Railway">Northeast Frontier Railway</option>
-    <option value="North Western Railway">North Western Railway</option>
-    <option value="Southern Railway">Southern Railway</option>
-    <option value="South Central Railway">South Central Railway</option>
-    <option value="South Eastern Railway">South Eastern Railway</option>
-    <option value="South East Central Railway">South East Central Railway</option>
-    <option value="South Western Railway">South Western Railway</option>
-    <option value="Western Railway">Western Railway</option>
-    <option value="West Central Railway">West Central Railway</option>
-    <option value="Metro Railway Kolkata">Metro Railway Kolkata</option>
-    <option value="South Coast Railway">South Coast Railway</option>
-</select>
+            <option value="">All Railway Zones</option>
+        </select>
+
+        <label for="division">Railway Division</label>
+        <select id="division" disabled>
+            <option value="">Select a railway zone first</option>
+        </select>
 
         <label for="date">Notification Date</label>
         <input type="date" id="date">
 
-        <button type="button" onclick="searchNotifications()">
+        <button type="button" id="searchButton">
             Search
+        </button>
+
+        <button type="button" id="resetButton"
+            style="background:#666;">
+            Clear
         </button>
     </section>
 
-    <section class="notifications" id="notifications">
+    <!-- NOTIFICATIONS -->
+    <section class="section" id="notifications">
         <h2>Latest Notifications</h2>
 
         <div class="empty" id="results">
@@ -216,12 +242,14 @@
         </div>
     </section>
 
-    <section class="sources" id="sources">
+    <!-- SOURCES -->
+    <section class="section source-list" id="sources">
         <h2>Railway Sources</h2>
         <p>Railway Board</p>
-        <p>All 18 Indian Railway Zones</p>
+        <p>18 Indian Railway Zones</p>
         <p>Railway Divisions</p>
-        <p>RRB and RRC</p>
+        <p>Railway Recruitment Boards (RRB)</p>
+        <p>Railway Recruitment Cells (RRC)</p>
         <p>Railway Production Units</p>
     </section>
 
@@ -232,10 +260,255 @@
 </footer>
 
 <script>
-    function searchNotifications() {
-        document.getElementById("results").textContent =
-            "The notification archive is not connected yet. Please check again later.";
+
+// ======================================
+// RAILWAY ZONES AND DIVISIONS
+// ======================================
+
+const railwayData = {
+
+    "Central Railway": [
+        "Mumbai",
+        "Bhusaval",
+        "Nagpur",
+        "Solapur",
+        "Pune"
+    ],
+
+    "Eastern Railway": [
+        "Asansol",
+        "Howrah",
+        "Malda",
+        "Sealdah"
+    ],
+
+    "East Central Railway": [
+        "Sonpur",
+        "Samastipur",
+        "Danapur",
+        "Dhanbad",
+        "Pt. Deen Dayal Upadhyaya"
+    ],
+
+    "East Coast Railway": [
+        "Khurda Road",
+        "Sambalpur",
+        "Rayagada"
+    ],
+
+    "Northern Railway": [
+        "Ambala",
+        "Delhi",
+        "Lucknow",
+        "Moradabad",
+        "Firozpur",
+        "Jammu"
+    ],
+
+    "North Central Railway": [
+        "Prayagraj",
+        "Agra",
+        "Jhansi"
+    ],
+
+    "North Eastern Railway": [
+        "Lucknow",
+        "Izzatnagar",
+        "Varanasi"
+    ],
+
+    "Northeast Frontier Railway": [
+        "Alipurduar",
+        "Katihar",
+        "Lumding",
+        "Rangiya",
+        "Tinsukia"
+    ],
+
+    "North Western Railway": [
+        "Ajmer",
+        "Bikaner",
+        "Jaipur",
+        "Jodhpur"
+    ],
+
+    "Southern Railway": [
+        "Chennai",
+        "Madurai",
+        "Palakkad",
+        "Tiruchchirappalli",
+        "Thiruvananthapuram",
+        "Salem"
+    ],
+
+    "South Central Railway": [
+        "Hyderabad",
+        "Nanded",
+        "Secunderabad"
+    ],
+
+    "South Eastern Railway": [
+        "Adra",
+        "Chakradharpur",
+        "Kharagpur",
+        "Ranchi"
+    ],
+
+    "South East Central Railway": [
+        "Bilaspur",
+        "Raipur",
+        "Nagpur"
+    ],
+
+    "South Western Railway": [
+        "Bengaluru",
+        "Hubballi",
+        "Mysuru"
+    ],
+
+    "Western Railway": [
+        "Mumbai Central",
+        "Vadodara",
+        "Ratlam",
+        "Ahmedabad",
+        "Rajkot",
+        "Bhavnagar"
+    ],
+
+    "West Central Railway": [
+        "Bhopal",
+        "Jabalpur",
+        "Kota"
+    ],
+
+    "Metro Railway Kolkata": [],
+
+    "South Coast Railway": [
+        "Visakhapatnam",
+        "Vijayawada",
+        "Guntur",
+        "Guntakal"
+    ]
+
+};
+
+
+// ======================================
+// LOAD RAILWAY ZONES
+// ======================================
+
+const zoneSelect = document.getElementById("zone");
+const divisionSelect = document.getElementById("division");
+
+Object.keys(railwayData).forEach(function(zone) {
+    zoneSelect.add(new Option(zone, zone));
+});
+
+
+// ======================================
+// UPDATE DIVISIONS WHEN ZONE CHANGES
+// ======================================
+
+zoneSelect.addEventListener("change", function() {
+
+    const selectedZone = this.value;
+
+    divisionSelect.innerHTML = "";
+
+    if (!selectedZone) {
+
+        divisionSelect.disabled = true;
+
+        divisionSelect.add(
+            new Option("Select a railway zone first", "")
+        );
+
+        return;
     }
+
+    const divisions = railwayData[selectedZone];
+
+    if (!divisions || divisions.length === 0) {
+
+        divisionSelect.disabled = true;
+
+        divisionSelect.add(
+            new Option("No divisions listed", "")
+        );
+
+        return;
+    }
+
+    divisionSelect.disabled = false;
+
+    divisionSelect.add(
+        new Option("All Divisions", "")
+    );
+
+    divisions.forEach(function(division) {
+
+        divisionSelect.add(
+            new Option(division, division)
+        );
+
+    });
+
+});
+
+
+// ======================================
+// SEARCH BUTTON
+// ======================================
+
+document.getElementById("searchButton")
+    .addEventListener("click", function() {
+
+        const keyword =
+            document.getElementById("keyword").value.trim();
+
+        const zone = zoneSelect.value;
+
+        const division = divisionSelect.value;
+
+        const date =
+            document.getElementById("date").value;
+
+        const results = document.getElementById("results");
+
+        results.textContent =
+            "The notification archive is not connected yet. " +
+            "Search functionality will be activated when the notification database is added.";
+
+});
+
+
+// ======================================
+// CLEAR SEARCH
+// ======================================
+
+document.getElementById("resetButton")
+    .addEventListener("click", function() {
+
+        document.getElementById("keyword").value = "";
+
+        zoneSelect.value = "";
+
+        document.getElementById("date").value = "";
+
+        divisionSelect.innerHTML = "";
+
+        divisionSelect.disabled = true;
+
+        divisionSelect.add(
+            new Option("Select a railway zone first", "")
+        );
+
+        document.getElementById("results").textContent =
+            "No notifications have been added yet. " +
+            "New updates will appear here.";
+
+});
+
 </script>
 
 </body>
