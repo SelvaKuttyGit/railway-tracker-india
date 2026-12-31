@@ -8,9 +8,7 @@
     <title>Railway Tracker India</title>
 
     <style>
-        * {
-            box-sizing: border-box;
-        }
+        * { box-sizing: border-box; }
 
         body {
             margin: 0;
@@ -25,7 +23,7 @@
             border-bottom: 1px solid #ddd;
         }
 
-        .container {
+        .container, main {
             max-width: 1100px;
             margin: auto;
             padding: 0 20px;
@@ -55,15 +53,9 @@
             font-size: 14px;
         }
 
-        nav a:hover {
-            text-decoration: underline;
-        }
+        nav a:hover { text-decoration: underline; }
 
-        main {
-            max-width: 1100px;
-            margin: 30px auto;
-            padding: 0 20px;
-        }
+        main { margin: 30px auto; }
 
         .section {
             background: white;
@@ -101,11 +93,6 @@
             font-size: 14px;
         }
 
-        input:focus, select:focus {
-            outline: 2px solid #8ba9ce;
-            border-color: #17365d;
-        }
-
         button {
             background: #17365d;
             color: white;
@@ -113,17 +100,44 @@
             padding: 12px 22px;
             border-radius: 4px;
             cursor: pointer;
-            margin-top: 18px;
+            margin: 18px 8px 0 0;
             font-size: 14px;
         }
 
-        button:hover {
-            background: #254d7d;
+        button:hover { background: #254d7d; }
+
+        .secondary-button { background: #666; }
+
+        .status {
+            color: #666;
+            font-size: 13px;
+            margin: 10px 0;
         }
 
-        button:disabled {
-            background: #888;
-            cursor: not-allowed;
+        .notification-card {
+            border: 1px solid #e2e5e9;
+            border-radius: 5px;
+            padding: 16px;
+            margin-top: 14px;
+        }
+
+        .notification-card h3 {
+            color: #17365d;
+            font-size: 17px;
+            margin: 0 0 12px;
+        }
+
+        .details {
+            font-size: 13px;
+            line-height: 1.8;
+            color: #555;
+        }
+
+        .links a {
+            display: inline-block;
+            margin: 12px 16px 0 0;
+            color: #174f89;
+            font-size: 14px;
         }
 
         .empty {
@@ -156,13 +170,8 @@
                 margin: 5px 12px 5px 0;
             }
 
-            header h1 {
-                font-size: 21px;
-            }
-
-            .section {
-                padding: 17px;
-            }
+            header h1 { font-size: 21px; }
+            .section { padding: 17px; }
         }
     </style>
 </head>
@@ -187,7 +196,6 @@
 
 <main>
 
-    <!-- HOME -->
     <section class="section welcome" id="home">
         <h2>Welcome to Railway Tracker India</h2>
         <p>
@@ -197,16 +205,12 @@
         </p>
     </section>
 
-    <!-- SEARCH -->
     <section class="section" id="search">
         <h2>Search Notifications</h2>
 
         <label for="keyword">Keyword</label>
-        <input
-            type="text"
-            id="keyword"
-            placeholder="Search notification title or keyword"
-        >
+        <input type="text" id="keyword"
+            placeholder="Search title, keyword or category">
 
         <label for="zone">Railway Zone</label>
         <select id="zone">
@@ -218,31 +222,24 @@
             <option value="">Select a railway zone first</option>
         </select>
 
-        <label for="date">Notification Date</label>
+        <label for="date">Document Date</label>
         <input type="date" id="date">
 
-        <button type="button" id="searchButton">
-            Search
-        </button>
-
-        <button type="button" id="resetButton"
-            style="background:#666;">
-            Clear
-        </button>
+        <button type="button" id="searchButton">Search</button>
+        <button type="button" class="secondary-button"
+            id="resetButton">Clear</button>
     </section>
 
-    <!-- NOTIFICATIONS -->
     <section class="section" id="notifications">
         <h2>Latest Notifications</h2>
-
-        <div class="empty" id="results">
-            No notifications have been added yet.
-            <br>
-            New updates will appear here.
+        <p class="status" id="databaseStatus">
+            Connecting to notification database...
+        </p>
+        <div id="results" class="empty">
+            Loading notifications...
         </div>
     </section>
 
-    <!-- SOURCES -->
     <section class="section source-list" id="sources">
         <h2>Railway Sources</h2>
         <p>Railway Board</p>
@@ -263,138 +260,72 @@
 
 // ======================================
 // RAILWAY ZONES AND DIVISIONS
+// Initial directory - to be verified
 // ======================================
 
 const railwayData = {
-
     "Central Railway": [
-        "Mumbai",
-        "Bhusaval",
-        "Nagpur",
-        "Solapur",
-        "Pune"
+        "Mumbai", "Bhusaval", "Nagpur", "Solapur", "Pune"
     ],
-
     "Eastern Railway": [
-        "Asansol",
-        "Howrah",
-        "Malda",
-        "Sealdah"
+        "Asansol", "Howrah", "Malda", "Sealdah"
     ],
-
     "East Central Railway": [
-        "Sonpur",
-        "Samastipur",
-        "Danapur",
-        "Dhanbad",
+        "Sonpur", "Samastipur", "Danapur", "Dhanbad",
         "Pt. Deen Dayal Upadhyaya"
     ],
-
     "East Coast Railway": [
-        "Khurda Road",
-        "Sambalpur",
-        "Rayagada"
+        "Khurda Road", "Sambalpur", "Rayagada"
     ],
-
     "Northern Railway": [
-        "Ambala",
-        "Delhi",
-        "Lucknow",
-        "Moradabad",
-        "Firozpur",
-        "Jammu"
+        "Ambala", "Delhi", "Lucknow", "Moradabad",
+        "Firozpur", "Jammu"
     ],
-
     "North Central Railway": [
-        "Prayagraj",
-        "Agra",
-        "Jhansi"
+        "Prayagraj", "Agra", "Jhansi"
     ],
-
     "North Eastern Railway": [
-        "Lucknow",
-        "Izzatnagar",
-        "Varanasi"
+        "Lucknow", "Izzatnagar", "Varanasi"
     ],
-
     "Northeast Frontier Railway": [
-        "Alipurduar",
-        "Katihar",
-        "Lumding",
-        "Rangiya",
-        "Tinsukia"
+        "Alipurduar", "Katihar", "Lumding",
+        "Rangiya", "Tinsukia"
     ],
-
     "North Western Railway": [
-        "Ajmer",
-        "Bikaner",
-        "Jaipur",
-        "Jodhpur"
+        "Ajmer", "Bikaner", "Jaipur", "Jodhpur"
     ],
-
     "Southern Railway": [
-        "Chennai",
-        "Madurai",
-        "Palakkad",
-        "Tiruchchirappalli",
-        "Thiruvananthapuram",
-        "Salem"
+        "Chennai", "Madurai", "Palakkad",
+        "Tiruchchirappalli", "Thiruvananthapuram", "Salem"
     ],
-
     "South Central Railway": [
-        "Hyderabad",
-        "Nanded",
-        "Secunderabad"
+        "Hyderabad", "Nanded", "Secunderabad"
     ],
-
     "South Eastern Railway": [
-        "Adra",
-        "Chakradharpur",
-        "Kharagpur",
-        "Ranchi"
+        "Adra", "Chakradharpur", "Kharagpur", "Ranchi"
     ],
-
     "South East Central Railway": [
-        "Bilaspur",
-        "Raipur",
-        "Nagpur"
+        "Bilaspur", "Raipur", "Nagpur"
     ],
-
     "South Western Railway": [
-        "Bengaluru",
-        "Hubballi",
-        "Mysuru"
+        "Bengaluru", "Hubballi", "Mysuru"
     ],
-
     "Western Railway": [
-        "Mumbai Central",
-        "Vadodara",
-        "Ratlam",
-        "Ahmedabad",
-        "Rajkot",
-        "Bhavnagar"
+        "Mumbai Central", "Vadodara", "Ratlam",
+        "Ahmedabad", "Rajkot", "Bhavnagar"
     ],
-
     "West Central Railway": [
-        "Bhopal",
-        "Jabalpur",
-        "Kota"
+        "Bhopal", "Jabalpur", "Kota"
     ],
-
     "Metro Railway Kolkata": [],
-
     "South Coast Railway": [
-        "Visakhapatnam",
-        "Vijayawada",
-        "Guntur",
-        "Guntakal"
+        "Visakhapatnam", "Vijayawada", "Guntur", "Guntakal"
     ]
-
 };
 
 
 // ======================================
-// LOAD RAILWAY ZONES
+// LOAD ZONE DROPDOWN
 // ======================================
 
 const zoneSelect = document.getElementById("zone");
@@ -406,80 +337,211 @@ Object.keys(railwayData).forEach(function(zone) {
 
 
 // ======================================
-// UPDATE DIVISIONS WHEN ZONE CHANGES
+// UPDATE DIVISIONS
 // ======================================
 
 zoneSelect.addEventListener("change", function() {
 
     const selectedZone = this.value;
+    const divisions = railwayData[selectedZone] || [];
 
     divisionSelect.innerHTML = "";
 
     if (!selectedZone) {
-
         divisionSelect.disabled = true;
-
         divisionSelect.add(
             new Option("Select a railway zone first", "")
         );
-
         return;
     }
 
-    const divisions = railwayData[selectedZone];
-
-    if (!divisions || divisions.length === 0) {
-
+    if (divisions.length === 0) {
         divisionSelect.disabled = true;
-
         divisionSelect.add(
             new Option("No divisions listed", "")
         );
-
         return;
     }
 
     divisionSelect.disabled = false;
-
-    divisionSelect.add(
-        new Option("All Divisions", "")
-    );
+    divisionSelect.add(new Option("All Divisions", ""));
 
     divisions.forEach(function(division) {
+        divisionSelect.add(new Option(division, division));
+    });
+});
 
-        divisionSelect.add(
-            new Option(division, division)
+
+// ======================================
+// NOTIFICATION DATABASE
+// ======================================
+
+let allNotifications = [];
+
+const results = document.getElementById("results");
+const databaseStatus = document.getElementById("databaseStatus");
+
+function loadNotifications() {
+
+    fetch("./database/notifications.json")
+        .then(function(response) {
+            if (!response.ok) {
+                throw new Error("Database file could not be loaded.");
+            }
+            return response.json();
+        })
+        .then(function(data) {
+
+            if (!Array.isArray(data.notifications)) {
+                throw new Error("Invalid notification database format.");
+            }
+
+            allNotifications = data.notifications;
+
+            databaseStatus.textContent =
+                "Database connected. " +
+                allNotifications.length +
+                " notification(s) available.";
+
+            displayNotifications(allNotifications);
+        })
+        .catch(function(error) {
+
+            databaseStatus.textContent =
+                "Database connection failed.";
+
+            results.textContent =
+                "Unable to load notifications. Please check the database file.";
+
+            console.error(error);
+        });
+}
+
+
+// ======================================
+// DISPLAY NOTIFICATIONS
+// ======================================
+
+function addDetail(parent, label, value) {
+
+    const line = document.createElement("div");
+    line.className = "details";
+
+    const strong = document.createElement("strong");
+    strong.textContent = label + ": ";
+
+    line.appendChild(strong);
+    line.appendChild(
+        document.createTextNode(
+            value || "Unavailable"
+        )
+    );
+
+    parent.appendChild(line);
+}
+
+function addSafeLink(parent, label, url) {
+
+    if (!url) return;
+
+    try {
+        const parsed = new URL(url);
+
+        if (!["https:", "http:"].includes(parsed.protocol)) {
+            return;
+        }
+
+        const link = document.createElement("a");
+        link.href = parsed.href;
+        link.textContent = label;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+
+        parent.appendChild(link);
+
+    } catch (error) {
+        console.warn("Invalid notification link:", url);
+    }
+}
+
+function displayNotifications(list) {
+
+    results.innerHTML = "";
+
+    if (list.length === 0) {
+        results.className = "empty";
+        results.textContent =
+            "No matching notifications found.";
+        return;
+    }
+
+    results.className = "";
+
+    list.forEach(function(item) {
+
+        const card = document.createElement("article");
+        card.className = "notification-card";
+
+        const title = document.createElement("h3");
+        title.textContent = item.title || "Untitled notification";
+        card.appendChild(title);
+
+        addDetail(card, "Zone", item.zone);
+        addDetail(card, "Division", item.division);
+        addDetail(card, "Category", item.category);
+        addDetail(card, "Document date", item.document_date);
+        addDetail(card, "Publication date", item.publication_date);
+        addDetail(card, "Actual upload time", item.upload_time);
+        addDetail(card, "First detected", item.first_detected);
+
+        const links = document.createElement("div");
+        links.className = "links";
+
+        addSafeLink(links, "Open PDF", item.pdf_url);
+        addSafeLink(links, "Original source", item.source_url);
+
+        card.appendChild(links);
+        results.appendChild(card);
+    });
+}
+
+
+// ======================================
+// SEARCH NOTIFICATIONS
+// ======================================
+
+function searchNotifications() {
+
+    const keyword =
+        document.getElementById("keyword").value
+            .trim().toLowerCase();
+
+    const zone = zoneSelect.value;
+    const division = divisionSelect.value;
+    const date = document.getElementById("date").value;
+
+    const filtered = allNotifications.filter(function(item) {
+
+        const searchableText = [
+            item.title,
+            item.category,
+            item.zone,
+            item.division
+        ].join(" ").toLowerCase();
+
+        return (
+            (!keyword || searchableText.includes(keyword)) &&
+            (!zone || item.zone === zone) &&
+            (!division || item.division === division) &&
+            (!date || item.document_date === date)
         );
-
     });
 
-});
-
-
-// ======================================
-// SEARCH BUTTON
-// ======================================
+    displayNotifications(filtered);
+}
 
 document.getElementById("searchButton")
-    .addEventListener("click", function() {
-
-        const keyword =
-            document.getElementById("keyword").value.trim();
-
-        const zone = zoneSelect.value;
-
-        const division = divisionSelect.value;
-
-        const date =
-            document.getElementById("date").value;
-
-        const results = document.getElementById("results");
-
-        results.textContent =
-            "The notification archive is not connected yet. " +
-            "Search functionality will be activated when the notification database is added.";
-
-});
+    .addEventListener("click", searchNotifications);
 
 
 // ======================================
@@ -490,24 +552,26 @@ document.getElementById("resetButton")
     .addEventListener("click", function() {
 
         document.getElementById("keyword").value = "";
+        document.getElementById("date").value = "";
 
         zoneSelect.value = "";
 
-        document.getElementById("date").value = "";
-
         divisionSelect.innerHTML = "";
-
         divisionSelect.disabled = true;
 
         divisionSelect.add(
             new Option("Select a railway zone first", "")
         );
 
-        document.getElementById("results").textContent =
-            "No notifications have been added yet. " +
-            "New updates will appear here.";
+        displayNotifications(allNotifications);
+    });
 
-});
+
+// ======================================
+// START DATABASE CONNECTION
+// ======================================
+
+loadNotifications();
 
 </script>
 
