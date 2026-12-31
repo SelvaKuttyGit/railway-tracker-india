@@ -1,13 +1,224 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Railway Tracker India</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f7f8fa;
+            color: #222;
+        }
+
+        header {
+            background: #ffffff;
+            padding: 20px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+            padding: 0 20px;
+        }
+
+        header h1 {
+            margin: 0;
+            color: #17365d;
+            font-size: 25px;
+        }
+
+        header p {
+            margin: 6px 0 0;
+            color: #666;
+            font-size: 14px;
+        }
+
+        nav {
+            background: #17365d;
+            padding: 12px 20px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-right: 22px;
+            font-size: 14px;
+        }
+
+        main {
+            max-width: 1100px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        .welcome {
+            background: white;
+            padding: 25px;
+            border: 1px solid #e2e5e9;
+            border-radius: 6px;
+            margin-bottom: 25px;
+        }
+
+        .welcome h2 {
+            margin-top: 0;
+            color: #17365d;
+        }
+
+        .welcome p {
+            color: #555;
+            line-height: 1.6;
+        }
+
+        .search-section,
+        .notifications,
+        .sources {
+            background: white;
+            padding: 22px;
+            border: 1px solid #e2e5e9;
+            border-radius: 6px;
+            margin-bottom: 22px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            margin: 8px 0 14px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+
+        button {
+            background: #17365d;
+            color: white;
+            border: none;
+            padding: 11px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 30px 10px;
+            color: #777;
+            border: 1px dashed #ccc;
+            border-radius: 5px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 22px;
+            color: #777;
+            font-size: 13px;
+            background: white;
+            border-top: 1px solid #ddd;
+        }
+
+        @media (max-width: 600px) {
+            nav a {
+                display: inline-block;
+                margin: 5px 12px 5px 0;
+            }
+
+            header h1 {
+                font-size: 21px;
+            }
+        }
+    </style>
 </head>
+
 <body>
-    <h1>Railway Tracker India</h1>
-    <p>All India Railway Notifications</p>
-    <p>Track railway announcements, circulars and updates in one place.</p>
+
+<header>
+    <div class="container">
+        <h1>Railway Tracker India</h1>
+        <p>All India Railway Notifications</p>
+    </div>
+</header>
+
+<nav>
+    <div class="container">
+        <a href="#home">Home</a>
+        <a href="#search">Search</a>
+        <a href="#notifications">Notifications</a>
+        <a href="#sources">Sources</a>
+    </div>
+</nav>
+
+<main>
+
+    <section class="welcome" id="home">
+        <h2>Welcome to Railway Tracker India</h2>
+        <p>
+            Find railway notifications, announcements,
+            circulars and official updates from across India
+            in one place.
+        </p>
+    </section>
+
+    <section class="search-section" id="search">
+        <h2>Search Notifications</h2>
+
+        <input
+            type="text"
+            id="keyword"
+            placeholder="Search by keyword or notification title"
+        >
+
+        <label for="zone">Railway Zone</label>
+        <select id="zone">
+            <option value="">All Railway Zones</option>
+        </select>
+
+        <label for="date">Notification Date</label>
+        <input type="date" id="date">
+
+        <button type="button" onclick="searchNotifications()">
+            Search
+        </button>
+    </section>
+
+    <section class="notifications" id="notifications">
+        <h2>Latest Notifications</h2>
+
+        <div class="empty" id="results">
+            No notifications have been added yet.
+            <br>
+            New updates will appear here.
+        </div>
+    </section>
+
+    <section class="sources" id="sources">
+        <h2>Railway Sources</h2>
+        <p>Railway Board</p>
+        <p>All 18 Indian Railway Zones</p>
+        <p>Railway Divisions</p>
+        <p>RRB and RRC</p>
+        <p>Railway Production Units</p>
+    </section>
+
+</main>
+
+<footer>
+    Railway Tracker India | Public Railway Information Archive
+</footer>
+
+<script>
+    function searchNotifications() {
+        document.getElementById("results").textContent =
+            "The notification archive is not connected yet. Please check again later.";
+    }
+</script>
+
 </body>
 </html>
