@@ -2,8 +2,10 @@
 import json
 import hashlib
 import re
+import time
 import urllib.request
 import urllib.parse
+import urllib.error
 from html.parser import HTMLParser
 from datetime import datetime, timezone
 from pathlib import Path
@@ -13,6 +15,9 @@ ROOT = Path(__file__).resolve().parent.parent
 SOURCES_FILE = ROOT / "monitor" / "sources.json"
 DATABASE_FILE = ROOT / "database" / "notifications.json"
 STATUS_FILE = ROOT / "monitor" / "source_status.json"
+
+TIMEOUT = 45
+MAX_ATTEMPTS = 2
 
 
 def current_time():
@@ -47,27 +52,72 @@ class PDFLinkParser(HTMLParser):
 
 
 def download_page(url):
-    request = urllib.request.Request(
-        url,
-        headers={
-            "User-Agent": "RailwayTrackerIndia/1.0 (public notification monitor)",
-            "Accept": "text/html,application/xhtml+xml"
-        }
-    )
 
-    with urllib.request.urlopen(request, timeout=30) as response:
-        return response.read().decode("utf-8", errors="replace")
+    headers = {
+        "User-Agent": "Mozilla/5.0 (compatible; RailwayTrackerIndia/1.0)",
+        "Accept": "text/html,application/xhtml+xml,application/pdf,*/*"
+    }
+
+    last_error = None
+
+    for attempt in range(1, MAX_ATTEMPTS + 1):
+
+        try:
+            request = urllib.request.Request(
+                url,
+                headers=headers
+            )
+
+            with urllib.request.urlopen(
+                request,
+                timeout=TIMEOUT
+            ) as response:
+
+                content_type = response.headers.get(
+                    "Content-Type", ""
+                ).lower()
+
+                if "html" not in content_type and content_type:
+                    raise ValueError(
+                        "Expected webpage but received: " + content_type
+                    )
+
+                return response.read().decode(
+                    "utf-8",
+                    errors="replace"
+                )
+
+        except Exception as error:
+            last_error = error
+
+            print(
+                "Attempt",
+                attempt,
+                "failed:",
+                url,
+                str(error)
+            )
+
+            if attempt < MAX_ATTEMPTS:
+                time.sleep(5)
+
+    raise RuntimeError(str(last_error))
 
 
 def is_pdf_url(url):
+
     path = urllib.parse.urlparse(url).path.lower()
+
     return path.endswith(".pdf")
 
 
 def make_title(text, url):
+
     title = re.sub(r"\s+", " ", text).strip()
 
-    if title and title.lower() not in ("view", "download", "pdf"):
+    if title and title.lower() not in (
+        "view", "download", "pdf"
+    ):
         return title
 
     filename = urllib.parse.unquote(
@@ -78,6 +128,7 @@ def make_title(text, url):
 
 
 def load_json(path, default):
+
     if not path.exists():
         return default
 
@@ -86,10 +137,17 @@ def load_json(path, default):
 
 
 def save_json(path, data):
+
     path.parent.mkdir(parents=True, exist_ok=True)
 
     with path.open("w", encoding="utf-8") as file:
-        json.dump(data, file, indent=2, ensure_ascii=False)
+        json.dump(
+            data,
+            file,
+            indent=2,
+            ensure_ascii=False
+        )
+
         file.write("\n")
 
 
@@ -135,7 +193,10 @@ def main():
             "message": ""
         }
 
+        print("\nChecking:", source_name)
+
         try:
+
             html = download_page(source_url)
 
             parser = PDFLinkParser()
@@ -182,19 +243,24 @@ def main():
                 status["new_pdfs"] += 1
 
             status["result"] = "Success"
-            status["message"] = "Source checked successfully."
+            status["message"] = (
+                "Page retrieved successfully. "
+                "Direct PDF links checked."
+            )
 
         except Exception as error:
-            status["message"] = str(error)[:300]
+
+            status["message"] = str(error)[:500]
 
         status_records.append(status)
 
         print(
-            source_name,
-            "-",
+            "Result:",
             status["result"],
-            "- New PDFs:",
-            status["new_pdfs"]
+            "| New PDFs:",
+            status["new_pdfs"],
+            "|",
+            status["message"]
         )
 
     database["notifications"] = notifications
@@ -212,7 +278,14 @@ def main():
         }
     )
 
-    print("Monitoring completed.")
+    successful = sum(
+        1 for item in status_records
+        if item["result"] == "Success"
+    )
+
+    print("\nMonitoring completed.")
+    print("Successful sources:", successful)
+    print("Failed sources:", len(status_records) - successful)
     print("New PDFs found:", new_count)
     print("Total notifications:", len(notifications))
 
